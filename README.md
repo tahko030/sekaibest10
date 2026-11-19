@@ -18,18 +18,6 @@ js/results.js          結果顯示及 PNG 輸出
 .github/workflows/     GitHub Pages 自動部署
 ```
 
-## 發布到 GitHub Pages
-
-1. 在 GitHub 建立新的 Repository。
-2. 將本資料夾內的所有檔案上傳至 Repository 根目錄，包含 `.github` 與 `.nojekyll`。
-3. 確認預設分支名稱為 `main`。
-4. 進入 Repository 的 `Settings` → `Pages`。
-5. 在 `Build and deployment` 的 `Source` 選擇 `GitHub Actions`。
-6. 開啟 `Actions`，等待 `Deploy static site to GitHub Pages` 完成。
-7. 部署網址會顯示在工作流程及 `Settings` → `Pages`。
-
-之後每次把修改推送到 `main`，GitHub Actions 都會自動重新發布。
-
 ## 不公開搜尋的設定
 
 所有 HTML 頁面都包含：
