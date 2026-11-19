@@ -11,10 +11,10 @@
   const TOP_TWELVE_QUESTIONS = 24;
   const SONGS = Array.isArray(window.PROSEKA_SONGS) ? window.PROSEKA_SONGS : [];
   const SONG_MAP = new Map(SONGS.map((song) => [song.id, song]));
-  const ROUND_ONE_QUESTIONS = Math.ceil(SONGS.length / 2);
-  const ROUND_TWO_COUNT = Math.ceil(ROUND_ONE_QUESTIONS / 2);
-  const ROUND_TWO_QUESTIONS = ROUND_TWO_COUNT;
-  const FINAL_ACTIVE_COUNT = ROUND_TWO_COUNT;
+  const ROUND_ONE_QUESTIONS = Math.floor(SONGS.length / 2);
+  const ROUND_ONE_SURVIVORS = Math.ceil(SONGS.length / 2);
+  const ROUND_TWO_QUESTIONS = Math.floor(ROUND_ONE_SURVIVORS / 2);
+  const FINAL_ACTIVE_COUNT = Math.ceil(ROUND_ONE_SURVIVORS / 2);
   const INITIAL_RANKING_QUESTIONS =
     DISCOVERY_QUESTIONS + BOUNDARY_QUESTIONS + TOP_TWELVE_QUESTIONS;
   const INITIAL_TOTAL_QUESTIONS =

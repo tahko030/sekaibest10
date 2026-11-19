@@ -37,13 +37,20 @@
   }
 
   function createHistoryEntry(type, pair) {
+    const affectedIds = [...pair];
+    if (
+      (state.stage === "round1" || state.stage === "round2") &&
+      state.stagePool.length === 3
+    ) {
+      const byeId = state.stagePool.find((id) => !pair.includes(id));
+      if (byeId) affectedIds.push(byeId);
+    }
     return {
       type,
       pair: [...pair],
-      previousRatings: {
-        [pair[0]]: copyRating(state.ratings[pair[0]]),
-        [pair[1]]: copyRating(state.ratings[pair[1]]),
-      },
+      previousRatings: Object.fromEntries(
+        affectedIds.map((id) => [id, copyRating(state.ratings[id])]),
+      ),
       stage: state.stage,
       stagePool: [...state.stagePool],
       nextPool: [...state.nextPool],
@@ -57,12 +64,28 @@
     };
   }
 
+  function carryByeIfNeeded() {
+    if (
+      (state.stage !== "round1" && state.stage !== "round2") ||
+      state.stagePool.length !== 1
+    ) {
+      return;
+    }
+    const byeId = state.stagePool[0];
+    const level = state.stage === "round1" ? 1 : 2;
+    state.ratings[byeId].stageLevel = Math.max(state.ratings[byeId].stageLevel, level);
+    state.nextPool.push(byeId);
+    state.stagePool = [];
+  }
+
   function advanceStageIfNeeded() {
+    carryByeIfNeeded();
     if (state.stage === "round1" && state.stagePool.length === 0) {
       state.stage = "round2";
       state.stagePool = [...state.nextPool];
       state.nextPool = [];
     }
+    carryByeIfNeeded();
     if (state.stage === "round2" && state.stagePool.length === 0) {
       state.stage = "ranking";
       state.activeIds = [...state.nextPool];
