@@ -1,6 +1,6 @@
 # プロセカ 書き下ろし楽曲 二選一
 
-可直接部署到 GitHub Pages 的純靜態網站。歌曲資料共 166 首：原試算表 156 首、前次追加 8 首，以及 2026 年 11 月追加 2 首。
+可直接部署到 GitHub Pages 的純靜態網站。歌曲資料共 168 首：原試算表 156 首、前次追加 8 首、2026 年 11 月追加 2 首，以及 2026 年 12 月追加 2 首。
 
 ## 檔案結構
 
@@ -10,13 +10,25 @@ sorter.html            二選一頁
 results.html           結果與圖片輸出頁
 404.html               找不到頁面
 css/styles.css         共用樣式
-js/songs.js            166 首歌曲資料
+js/songs.js            168 首歌曲資料
 js/common.js           儲存、排名與共用功能
 js/index.js            首頁功能
 js/sorter.js           二選一及跳過邏輯
 js/results.js          結果顯示及 PNG 輸出
 .github/workflows/     GitHub Pages 自動部署
 ```
+
+## 發布到 GitHub Pages
+
+1. 在 GitHub 建立新的 Repository。
+2. 將本資料夾內的所有檔案上傳至 Repository 根目錄，包含 `.github` 與 `.nojekyll`。
+3. 確認預設分支名稱為 `main`。
+4. 進入 Repository 的 `Settings` → `Pages`。
+5. 在 `Build and deployment` 的 `Source` 選擇 `GitHub Actions`。
+6. 開啟 `Actions`，等待 `Deploy static site to GitHub Pages` 完成。
+7. 部署網址會顯示在工作流程及 `Settings` → `Pages`。
+
+之後每次把修改推送到 `main`，GitHub Actions 都會自動重新發布。
 
 ## 不公開搜尋的設定
 

@@ -1,4 +1,4 @@
-window.PROSEKA_SOURCE_VERSION = '2026-11-19-166-random-v2';
+window.PROSEKA_SOURCE_VERSION = '2026-12-21-168-random-v2';
 window.PROSEKA_SONGS = [
   {
     "id": "AL6hWKN0WQo",
@@ -1662,5 +1662,27 @@ window.PROSEKA_SONGS = [
     "event": "My Searing Light",
     "mvType": "2D MV",
     "youtubeUrl": "https://www.youtube.com/watch?v=9mpa0c2Xkug"
+  },
+  {
+    "id": "EanYp2Kk-X0",
+    "videoId": "EanYp2Kk-X0",
+    "unit": "Vivid BAD SQUAD",
+    "section": "イベント楽曲",
+    "title": "PERFECT GREEN。",
+    "creator": "A4。",
+    "event": "Spark the Pulse",
+    "mvType": "2D MV",
+    "youtubeUrl": "https://www.youtube.com/watch?v=EanYp2Kk-X0"
+  },
+  {
+    "id": "j2J-ftC2hxo",
+    "videoId": "j2J-ftC2hxo",
+    "unit": "ワンダーランズ×ショウタイム",
+    "section": "イベント楽曲",
+    "title": "ダンサーインザバニー",
+    "creator": "宮守文学",
+    "event": "Grotesque in the Mirror",
+    "mvType": "2D MV",
+    "youtubeUrl": "https://www.youtube.com/watch?v=j2J-ftC2hxo"
   }
 ];
